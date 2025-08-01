@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavor Prophet - AI Recipe Mutation Engine</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔮 Flavor Prophet</h1>
+            <p>AI Recipe Mutation Engine - Create fusion recipes that have never existed</p>
+        </header>
+
+        <main>
+            <div class="ingredient-input-section">
+                <h2>What's in your kitchen?</h2>
+                <div class="ingredient-input-container">
+                    <input type="text" id="ingredientInput" placeholder="Type an ingredient (e.g., chicken breast, soy sauce, rice...)" autocomplete="off">
+                    <button id="addIngredient" class="add-btn">Add</button>
+                </div>
+                
+                <div class="ingredient-suggestions" id="ingredientSuggestions"></div>
+                
+                <div class="ingredients-list">
+                    <h3>Your Ingredients</h3>
+                    <div id="selectedIngredients" class="ingredients-container">
+                        <div class="empty-state">
+                            <span class="empty-icon">🍳</span>
+                            <p>Start adding ingredients to create magical recipes!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="cuisine-preferences">
+                    <h3>Fusion Style</h3>
+                    <div class="cuisine-options">
+                        <label class="cuisine-tag">
+                            <input type="checkbox" value="asian" checked>
+                            <span>Asian Fusion</span>
+                        </label>
+                        <label class="cuisine-tag">
+                            <input type="checkbox" value="mediterranean">
+                            <span>Mediterranean</span>
+                        </label>
+                        <label class="cuisine-tag">
+                            <input type="checkbox" value="latin">
+                            <span>Latin American</span>
+                        </label>
+                        <label class="cuisine-tag">
+                            <input type="checkbox" value="indian">
+                            <span>Indian</span>
+                        </label>
+                        <label class="cuisine-tag">
+                            <input type="checkbox" value="middle-eastern">
+                            <span>Middle Eastern</span>
+                        </label>
+                        <label class="cuisine-tag">
+                            <input type="checkbox" value="african">
+                            <span>African</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="dietary-restrictions">
+                    <h3>Dietary Preferences</h3>
+                    <div class="dietary-options">
+                        <label class="dietary-tag">
+                            <input type="checkbox" value="vegetarian">
+                            <span>🌱 Vegetarian</span>
+                        </label>
+                        <label class="dietary-tag">
+                            <input type="checkbox" value="vegan">
+                            <span>🌿 Vegan</span>
+                        </label>
+                        <label class="dietary-tag">
+                            <input type="checkbox" value="gluten-free">
+                            <span>🌾 Gluten-Free</span>
+                        </label>
+                        <label class="dietary-tag">
+                            <input type="checkbox" value="dairy-free">
+                            <span>🥛 Dairy-Free</span>
+                        </label>
+                        <label class="dietary-tag">
+                            <input type="checkbox" value="low-carb">
+                            <span>🥗 Low-Carb</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="complexity-selector">
+                    <h3>Cooking Complexity</h3>
+                    <div class="complexity-options">
+                        <label>
+                            <input type="radio" name="complexity" value="simple" checked>
+                            <span class="complexity-level">🍳 Simple (30 min)</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="complexity" value="moderate">
+                            <span class="complexity-level">👨‍🍳 Moderate (60 min)</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="complexity" value="advanced">
+                            <span class="complexity-level">🔥 Advanced (90+ min)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="generate-section">
+                    <button id="generateRecipe" class="generate-btn" disabled>
+                        <span class="btn-text">✨ Mutate Recipe</span>
+                        <div class="btn-loader hidden">
+                            <div class="spinner"></div>
+                            <span>Conjuring flavors...</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="recipe-output-section" id="recipeOutput">
+                <div class="mutation-process" id="mutationProcess">
+                    <h2>🧬 Recipe Mutation Process</h2>
+                    <div class="mutation-steps">
+                        <div class="mutation-step" data-step="analyze">
+                            <div class="step-icon">🔍</div>
+                            <div class="step-content">
+                                <h3>Analyzing Ingredients</h3>
+                                <p>Understanding flavor profiles and cooking properties...</p>
+                            </div>
+                            <div class="step-status">⏳</div>
+                        </div>
+                        <div class="mutation-step" data-step="fusion">
+                            <div class="step-icon">🌍</div>
+                            <div class="step-content">
+                                <h3>Selecting Fusion Cultures</h3>
+                                <p>Finding complementary culinary traditions...</p>
+                            </div>
+                            <div class="step-status">⏳</div>
+                        </div>
+                        <div class="mutation-step" data-step="techniques">
+                            <div class="step-icon">🔬</div>
+                            <div class="step-content">
+                                <h3>Mutating Techniques</h3>
+                                <p>Combining cooking methods and flavor transformations...</p>
+                            </div>
+                            <div class="step-status">⏳</div>
+                        </div>
+                        <div class="mutation-step" data-step="recipe">
+                            <div class="step-icon">📜</div>
+                            <div class="step-content">
+                                <h3>Generating Recipe</h3>
+                                <p>Creating your unique fusion masterpiece...</p>
+                            </div>
+                            <div class="step-status">⏳</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recipe-result" id="recipeResult">
+                    <!-- Generated recipe will appear here -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="recipe-history">
+                <h3>Recent Creations</h3>
+                <div id="recentRecipes" class="recent-recipes">
+                    <div class="no-history">No recipes created yet - start cooking!</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/ai-status.js"></script>
+    <script src="js/ingredient-database.js"></script>
+    <script src="js/recipe-knowledge.js"></script>
+    <script src="js/fusion-engine.js"></script>
+    <script src="js/ai-recipe-enhancer.js"></script>
+    <script src="js/ai-settings.js"></script>
+    <script src="js/mutation-visualizer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
