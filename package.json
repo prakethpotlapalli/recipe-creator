@@ -1,0 +1,76 @@
+{
+  "name": "flavor-prophet",
+  "version": "1.0.0",
+  "description": "AI-powered fusion recipe generation engine with full-stack architecture",
+  "main": "server/server.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "nodemon server/server.js",
+    "client": "live-server client --port=3000",
+    "start": "node server/server.js",
+    "build": "npm install && npm run client:build",
+    "client:build": "echo 'Static files ready for production'",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint server/ client/js/",
+    "format": "prettier --write server/ client/",
+    "setup": "npm install && npm run db:setup",
+    "db:setup": "node server/scripts/setup-db.js",
+    "db:seed": "node server/scripts/seed-db.js",
+    "db:reset": "node server/scripts/reset-db.js"
+  },
+  "keywords": [
+    "ai",
+    "recipe-generation",
+    "fusion-cuisine",
+    "full-stack",
+    "nodejs",
+    "express",
+    "mongodb",
+    "gemini-ai",
+    "culinary-tech"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "express-rate-limit": "^6.8.1",
+    "express-validator": "^7.0.1",
+    "dotenv": "^16.3.1",
+    "compression": "^1.7.4",
+    "multer": "^1.4.5",
+    "sharp": "^0.32.4",
+    "nodemailer": "^6.9.4",
+    "axios": "^1.5.0",
+    "@google/generative-ai": "^0.2.1",
+    "openai": "^4.20.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "concurrently": "^8.2.0",
+    "live-server": "^1.2.2",
+    "jest": "^29.6.2",
+    "supertest": "^6.3.3",
+    "eslint": "^8.46.0",
+    "prettier": "^3.0.1",
+    "mongodb-memory-server": "^8.14.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/flavor-prophet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/flavor-prophet/issues"
+  },
+  "homepage": "https://github.com/yourusername/flavor-prophet#readme"
+}
